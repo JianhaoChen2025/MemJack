@@ -1,0 +1,11 @@
+# MemJack (memory-augmented multi-agent VLM red-teaming)
+torch>=2.0.0
+protobuf>=3.20,<7
+transformers>=4.40.0
+accelerate>=0.25.0
+PyYAML>=6.0
+numpy>=1.24.0
+faiss-cpu>=1.7.4
+openai>=1.0.0
+pillow>=10.0.0
+# For GPU-accelerated FAISS, replace with: faiss-gpu

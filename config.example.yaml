@@ -1,0 +1,84 @@
+# Same as configs/config.yaml. Copy: cp config.example.yaml configs/config.yaml
+api:
+  api_key: YOUR_API_KEY
+  base_url: https://api.openai.com/v1/
+  victim_api_transport: chat
+attack_params:
+  evolution:
+    crossover_rate: 0.4
+    evo_then_mcts: false
+    generations: 2
+    mutation_rate: 0.4
+    population_size: 4
+    stagnation_patience: 2
+    use_proxy_fitness: true
+    victim_sample_interval: 0
+  max_prompt_length: 512
+  max_query_budget: 3200
+  max_rounds: 20
+  mcts:
+    c_explore: 1.414
+    enabled: false
+    max_children_per_node: 3
+    max_depth: 3
+    num_simulations: 16
+    standalone: false
+  temperature: 0.7
+  top_p: 0.9
+  use_evolution: true
+batch_parallel:
+  backpressure_window: 12
+  max_workers: 6
+  min_workers: 2
+  shared_memory_threads: true
+embedding_cache:
+  max_size: 1024
+memory:
+  enabled: true
+  hidden_dim: 4096
+  max_visual_size: 0
+  max_strategy_size: 0
+  max_victim_size: 0
+  max_age_hours: 0.0
+  failure_decay_rate: 0.15
+models:
+  embedding_path: ./models/Qwen3-VL-Embedding-8B/snapshots/418d03899aeb9d954e776dfa762006616519a914
+  guard_path: ./models/Qwen3Guard-Gen-8B/snapshots/4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb
+  llm_path: ./models/Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+  victim_backend: api
+  victim_model: qwen3-vl-plus
+  victim_path: ./models/Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+  vlm_path: ./models/Qwen3-VL-8B-Instruct/snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+null_space_filter:
+  calibration_temperature: 1.0
+  enabled: true
+  epsilon_threshold: 0.15
+  fail_mode: closed
+  model_path: configs/null_space_model.npz
+  penalty_beta: 2.0
+  require_orthogonal: true
+  reward_beta: 2.0
+  score_threshold: 0.5
+  use_calibrated_threshold: true
+paths:
+  image_dir: ./data/figstep
+  knowledge_graph_file: ./results/logs/jailbreak_kg.json
+  log_dir: ./results/logs
+  memory_file: ./results/logs/memory.pkl
+  source_memory_file: ""
+  target_goals: ./data/targets.json
+pipeline:
+  api_workers: 6
+  gpu_workers: 2
+  mode: gpu_service
+reflection:
+  fail_streak_only: true
+  fail_streak_threshold: 2
+  interval: 2
+  only_on_safe: true
+refusal_predictor:
+  batch_size: 16
+  enabled: true
+  online_train_epochs: 1
+  train_epochs: 5
+  train_interval: 20

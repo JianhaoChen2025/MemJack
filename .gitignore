@@ -1,0 +1,12 @@
+# Local-only secrets
+scripts/hf_env.sh
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+results/
+logs/
+*.log
